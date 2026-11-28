@@ -1,0 +1,334 @@
+﻿namespace tlotdREMAKEEEEEEE
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            btnStartGame = new Button();
+            pbMain = new PictureBox();
+            btnShop = new Button();
+            btnCave = new Button();
+            lbShop = new ListBox();
+            btnShop_Accept = new Button();
+            btnShop_Sale = new Button();
+            btnBcaktoTown = new Button();
+            btnIzsakhatizsak = new Button();
+            lbhatizsak = new ListBox();
+            btnHatizsakClose = new Button();
+            tbMondvalamit = new TextBox();
+            btnjovana = new Button();
+            lblHp = new Label();
+            btnValasz = new Button();
+            tbValasz = new TextBox();
+            tbTip = new TextBox();
+            btnjodiscount = new Button();
+            lblmoni = new Label();
+            btnnebox = new Button();
+            ((System.ComponentModel.ISupportInitialize)pbMain).BeginInit();
+            SuspendLayout();
+            // 
+            // btnStartGame
+            // 
+            btnStartGame.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnStartGame.Location = new Point(409, 571);
+            btnStartGame.Name = "btnStartGame";
+            btnStartGame.Size = new Size(392, 38);
+            btnStartGame.TabIndex = 0;
+            btnStartGame.Text = "Press &A to continue";
+            btnStartGame.UseVisualStyleBackColor = true;
+            btnStartGame.Visible = false;
+            // 
+            // pbMain
+            // 
+            pbMain.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pbMain.BackgroundImageLayout = ImageLayout.Zoom;
+            pbMain.Cursor = Cursors.No;
+            pbMain.Location = new Point(1, 7);
+            pbMain.Name = "pbMain";
+            pbMain.Size = new Size(1167, 558);
+            pbMain.SizeMode = PictureBoxSizeMode.Zoom;
+            pbMain.TabIndex = 1;
+            pbMain.TabStop = false;
+            // 
+            // btnShop
+            // 
+            btnShop.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnShop.BackColor = SystemColors.ButtonHighlight;
+            btnShop.FlatStyle = FlatStyle.Popup;
+            btnShop.Location = new Point(371, 529);
+            btnShop.Name = "btnShop";
+            btnShop.Size = new Size(149, 34);
+            btnShop.TabIndex = 2;
+            btnShop.Text = "Shop";
+            btnShop.UseVisualStyleBackColor = false;
+            btnShop.Visible = false;
+            // 
+            // btnCave
+            // 
+            btnCave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnCave.BackColor = SystemColors.ButtonHighlight;
+            btnCave.FlatStyle = FlatStyle.Popup;
+            btnCave.ForeColor = SystemColors.ActiveCaptionText;
+            btnCave.Location = new Point(686, 529);
+            btnCave.Name = "btnCave";
+            btnCave.Size = new Size(149, 34);
+            btnCave.TabIndex = 3;
+            btnCave.Text = "Cave";
+            btnCave.TextImageRelation = TextImageRelation.ImageAboveText;
+            btnCave.UseVisualStyleBackColor = false;
+            btnCave.Visible = false;
+            // 
+            // lbShop
+            // 
+            lbShop.BackColor = SystemColors.ActiveCaptionText;
+            lbShop.ForeColor = SystemColors.Window;
+            lbShop.FormattingEnabled = true;
+            lbShop.Location = new Point(12, 277);
+            lbShop.Name = "lbShop";
+            lbShop.Size = new Size(325, 124);
+            lbShop.TabIndex = 4;
+            lbShop.Visible = false;
+            // 
+            // btnShop_Accept
+            // 
+            btnShop_Accept.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnShop_Accept.Location = new Point(349, 529);
+            btnShop_Accept.Name = "btnShop_Accept";
+            btnShop_Accept.Size = new Size(155, 35);
+            btnShop_Accept.TabIndex = 5;
+            btnShop_Accept.Text = "Megvesz";
+            btnShop_Accept.UseVisualStyleBackColor = true;
+            btnShop_Accept.Visible = false;
+            // 
+            // btnShop_Sale
+            // 
+            btnShop_Sale.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnShop_Sale.Location = new Point(686, 528);
+            btnShop_Sale.Name = "btnShop_Sale";
+            btnShop_Sale.Size = new Size(155, 35);
+            btnShop_Sale.TabIndex = 6;
+            btnShop_Sale.Text = "Quiz";
+            btnShop_Sale.UseVisualStyleBackColor = true;
+            btnShop_Sale.Visible = false;
+            // 
+            // btnBcaktoTown
+            // 
+            btnBcaktoTown.Anchor = AnchorStyles.Bottom;
+            btnBcaktoTown.Location = new Point(519, 529);
+            btnBcaktoTown.Name = "btnBcaktoTown";
+            btnBcaktoTown.Size = new Size(155, 35);
+            btnBcaktoTown.TabIndex = 9;
+            btnBcaktoTown.Text = "Town";
+            btnBcaktoTown.UseVisualStyleBackColor = true;
+            btnBcaktoTown.Visible = false;
+            // 
+            // btnIzsakhatizsak
+            // 
+            btnIzsakhatizsak.Location = new Point(12, 26);
+            btnIzsakhatizsak.Name = "btnIzsakhatizsak";
+            btnIzsakhatizsak.Size = new Size(67, 35);
+            btnIzsakhatizsak.TabIndex = 10;
+            btnIzsakhatizsak.Text = "cuccok";
+            btnIzsakhatizsak.UseVisualStyleBackColor = true;
+            // 
+            // lbhatizsak
+            // 
+            lbhatizsak.BackColor = SystemColors.ActiveCaptionText;
+            lbhatizsak.ForeColor = SystemColors.Window;
+            lbhatizsak.FormattingEnabled = true;
+            lbhatizsak.Location = new Point(12, 67);
+            lbhatizsak.Name = "lbhatizsak";
+            lbhatizsak.Size = new Size(325, 124);
+            lbhatizsak.TabIndex = 11;
+            lbhatizsak.Visible = false;
+            // 
+            // btnHatizsakClose
+            // 
+            btnHatizsakClose.Location = new Point(85, 26);
+            btnHatizsakClose.Name = "btnHatizsakClose";
+            btnHatizsakClose.Size = new Size(68, 35);
+            btnHatizsakClose.TabIndex = 12;
+            btnHatizsakClose.Text = "becsuk";
+            btnHatizsakClose.UseVisualStyleBackColor = true;
+            btnHatizsakClose.Visible = false;
+            // 
+            // tbMondvalamit
+            // 
+            tbMondvalamit.Anchor = AnchorStyles.Right;
+            tbMondvalamit.Location = new Point(639, 244);
+            tbMondvalamit.Name = "tbMondvalamit";
+            tbMondvalamit.ReadOnly = true;
+            tbMondvalamit.Size = new Size(256, 27);
+            tbMondvalamit.TabIndex = 13;
+            tbMondvalamit.Visible = false;
+            // 
+            // btnjovana
+            // 
+            btnjovana.Anchor = AnchorStyles.Right;
+            btnjovana.AutoSize = true;
+            btnjovana.Location = new Point(901, 244);
+            btnjovana.Name = "btnjovana";
+            btnjovana.Size = new Size(42, 30);
+            btnjovana.TabIndex = 14;
+            btnjovana.Text = "jo";
+            btnjovana.UseVisualStyleBackColor = true;
+            btnjovana.Visible = false;
+            // 
+            // lblHp
+            // 
+            lblHp.AutoSize = true;
+            lblHp.Font = new Font("Segoe UI", 15F);
+            lblHp.ForeColor = SystemColors.ControlLightLight;
+            lblHp.Location = new Point(46, 568);
+            lblHp.Name = "lblHp";
+            lblHp.Size = new Size(42, 35);
+            lblHp.TabIndex = 15;
+            lblHp.Text = "na";
+            lblHp.Visible = false;
+            // 
+            // btnValasz
+            // 
+            btnValasz.Anchor = AnchorStyles.Right;
+            btnValasz.Location = new Point(901, 277);
+            btnValasz.Name = "btnValasz";
+            btnValasz.Size = new Size(42, 27);
+            btnValasz.TabIndex = 16;
+            btnValasz.Text = "?";
+            btnValasz.UseVisualStyleBackColor = true;
+            btnValasz.Visible = false;
+            // 
+            // tbValasz
+            // 
+            tbValasz.Anchor = AnchorStyles.Right;
+            tbValasz.Location = new Point(639, 277);
+            tbValasz.Name = "tbValasz";
+            tbValasz.Size = new Size(256, 27);
+            tbValasz.TabIndex = 17;
+            tbValasz.Visible = false;
+            // 
+            // tbTip
+            // 
+            tbTip.Anchor = AnchorStyles.Right;
+            tbTip.Location = new Point(639, 211);
+            tbTip.Name = "tbTip";
+            tbTip.ReadOnly = true;
+            tbTip.Size = new Size(239, 27);
+            tbTip.TabIndex = 18;
+            tbTip.Text = "Tip: kisbetüvel írj mindent és egybe";
+            tbTip.Visible = false;
+            // 
+            // btnjodiscount
+            // 
+            btnjodiscount.Anchor = AnchorStyles.Right;
+            btnjodiscount.Location = new Point(766, 405);
+            btnjodiscount.Name = "btnjodiscount";
+            btnjodiscount.Size = new Size(69, 27);
+            btnjodiscount.TabIndex = 19;
+            btnjodiscount.Text = "tesk aji";
+            btnjodiscount.UseVisualStyleBackColor = true;
+            btnjodiscount.Visible = false;
+            // 
+            // lblmoni
+            // 
+            lblmoni.AutoSize = true;
+            lblmoni.Font = new Font("Segoe UI", 15F);
+            lblmoni.ForeColor = SystemColors.ControlLightLight;
+            lblmoni.Location = new Point(156, 568);
+            lblmoni.Name = "lblmoni";
+            lblmoni.Size = new Size(42, 35);
+            lblmoni.TabIndex = 20;
+            lblmoni.Text = "na";
+            lblmoni.Visible = false;
+            // 
+            // btnnebox
+            // 
+            btnnebox.Anchor = AnchorStyles.Right;
+            btnnebox.Location = new Point(901, 244);
+            btnnebox.Name = "btnnebox";
+            btnnebox.Size = new Size(164, 30);
+            btnnebox.TabIndex = 21;
+            btnnebox.Text = "jo";
+            btnnebox.UseVisualStyleBackColor = true;
+            btnnebox.Visible = false;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ActiveCaptionText;
+            ClientSize = new Size(1180, 606);
+            Controls.Add(btnnebox);
+            Controls.Add(lblmoni);
+            Controls.Add(btnjodiscount);
+            Controls.Add(tbTip);
+            Controls.Add(tbValasz);
+            Controls.Add(btnValasz);
+            Controls.Add(lblHp);
+            Controls.Add(btnjovana);
+            Controls.Add(tbMondvalamit);
+            Controls.Add(btnHatizsakClose);
+            Controls.Add(lbhatizsak);
+            Controls.Add(btnIzsakhatizsak);
+            Controls.Add(btnBcaktoTown);
+            Controls.Add(btnShop_Sale);
+            Controls.Add(btnShop_Accept);
+            Controls.Add(lbShop);
+            Controls.Add(btnCave);
+            Controls.Add(btnShop);
+            Controls.Add(pbMain);
+            Controls.Add(btnStartGame);
+            Name = "Form1";
+            Text = "Form1";
+            ((System.ComponentModel.ISupportInitialize)pbMain).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Button btnStartGame;
+        private PictureBox pbMain;
+        private Button btnShop;
+        private Button btnCave;
+        private ListBox lbShop;
+        private Button btnShop_Accept;
+        private Button btnShop_Sale;
+        private Button btnBcaktoTown;
+        private Button btnIzsakhatizsak;
+        private ListBox lbhatizsak;
+        private Button btnHatizsakClose;
+        private TextBox tbMondvalamit;
+        private Button btnjovana;
+        private Label lblHp;
+        private Button btnValasz;
+        private TextBox tbValasz;
+        private TextBox tbTip;
+        private Button btnjodiscount;
+        private Label lblmoni;
+        private Button btnnebox;
+    }
+}
