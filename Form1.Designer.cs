@@ -48,7 +48,12 @@
             btnjodiscount = new Button();
             lblmoni = new Label();
             btnnebox = new Button();
+            pbinventory = new PictureBox();
+            tbinvenroty = new TextBox();
+            lbljelenlegidamage = new Label();
+            lbCave = new ListBox();
             ((System.ComponentModel.ISupportInitialize)pbMain).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbinventory).BeginInit();
             SuspendLayout();
             // 
             // btnStartGame
@@ -157,12 +162,12 @@
             // 
             // lbhatizsak
             // 
-            lbhatizsak.BackColor = SystemColors.ActiveCaptionText;
-            lbhatizsak.ForeColor = SystemColors.Window;
+            lbhatizsak.BackColor = SystemColors.ActiveBorder;
+            lbhatizsak.ForeColor = SystemColors.InactiveCaptionText;
             lbhatizsak.FormattingEnabled = true;
             lbhatizsak.Location = new Point(12, 67);
             lbhatizsak.Name = "lbhatizsak";
-            lbhatizsak.Size = new Size(325, 124);
+            lbhatizsak.Size = new Size(235, 164);
             lbhatizsak.TabIndex = 11;
             lbhatizsak.Visible = false;
             // 
@@ -203,7 +208,7 @@
             lblHp.AutoSize = true;
             lblHp.Font = new Font("Segoe UI", 15F);
             lblHp.ForeColor = SystemColors.ControlLightLight;
-            lblHp.Location = new Point(46, 568);
+            lblHp.Location = new Point(12, 568);
             lblHp.Name = "lblHp";
             lblHp.Size = new Size(42, 35);
             lblHp.TabIndex = 15;
@@ -257,7 +262,7 @@
             lblmoni.AutoSize = true;
             lblmoni.Font = new Font("Segoe UI", 15F);
             lblmoni.ForeColor = SystemColors.ControlLightLight;
-            lblmoni.Location = new Point(156, 568);
+            lblmoni.Location = new Point(176, 568);
             lblmoni.Name = "lblmoni";
             lblmoni.Size = new Size(42, 35);
             lblmoni.TabIndex = 20;
@@ -275,12 +280,61 @@
             btnnebox.UseVisualStyleBackColor = true;
             btnnebox.Visible = false;
             // 
+            // pbinventory
+            // 
+            pbinventory.BackColor = SystemColors.ActiveBorder;
+            pbinventory.Location = new Point(253, 67);
+            pbinventory.Name = "pbinventory";
+            pbinventory.Size = new Size(119, 104);
+            pbinventory.SizeMode = PictureBoxSizeMode.Zoom;
+            pbinventory.TabIndex = 22;
+            pbinventory.TabStop = false;
+            pbinventory.Visible = false;
+            // 
+            // tbinvenroty
+            // 
+            tbinvenroty.BackColor = SystemColors.ActiveBorder;
+            tbinvenroty.Location = new Point(378, 67);
+            tbinvenroty.Multiline = true;
+            tbinvenroty.Name = "tbinvenroty";
+            tbinvenroty.ReadOnly = true;
+            tbinvenroty.Size = new Size(210, 104);
+            tbinvenroty.TabIndex = 23;
+            tbinvenroty.Visible = false;
+            // 
+            // lbljelenlegidamage
+            // 
+            lbljelenlegidamage.AutoSize = true;
+            lbljelenlegidamage.Font = new Font("Segoe UI", 15F);
+            lbljelenlegidamage.ForeColor = SystemColors.ControlLightLight;
+            lbljelenlegidamage.Location = new Point(253, 174);
+            lbljelenlegidamage.Name = "lbljelenlegidamage";
+            lbljelenlegidamage.Size = new Size(42, 35);
+            lbljelenlegidamage.TabIndex = 24;
+            lbljelenlegidamage.Text = "na";
+            lbljelenlegidamage.Visible = false;
+            // 
+            // lbCave
+            // 
+            lbCave.BackColor = SystemColors.ActiveCaptionText;
+            lbCave.ForeColor = SystemColors.Window;
+            lbCave.FormattingEnabled = true;
+            lbCave.Location = new Point(12, 67);
+            lbCave.Name = "lbCave";
+            lbCave.Size = new Size(301, 244);
+            lbCave.TabIndex = 25;
+            lbCave.Visible = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(1180, 606);
+            Controls.Add(lbCave);
+            Controls.Add(lbljelenlegidamage);
+            Controls.Add(pbinventory);
+            Controls.Add(tbinvenroty);
             Controls.Add(btnnebox);
             Controls.Add(lblmoni);
             Controls.Add(btnjodiscount);
@@ -304,6 +358,7 @@
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)pbMain).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbinventory).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -330,5 +385,9 @@
         private Button btnjodiscount;
         private Label lblmoni;
         private Button btnnebox;
+        private PictureBox pbinventory;
+        private TextBox tbinvenroty;
+        private Label lbljelenlegidamage;
+        private ListBox lbCave;
     }
 }

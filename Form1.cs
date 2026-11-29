@@ -27,20 +27,22 @@ namespace tlotdREMAKEEEEEEE
             btnnebox.Click += EltuntetTextbox;
             btnjodiscount.Click += Shopclear;
             //shop vege
+            //idk man
+            lbhatizsak.SelectedIndexChanged += Inventory;
+            //aaaaaa
             //ez meg cave
 
             //cave vege
         }
         private List<Items> itemslist;
-
         private List<Quiz> quizlist;
-
-        private int penz = 0;
-
+        private List<Mobok> moblist;
+        private int damage = 5;
+        private int level = 0;
+        private int xp = 0;
+        private int penz = 2000;
         private int hp = 100;
-
         private List<Items> izsakhatizsak;
-
         private int randomszam;
 
         public void TitleScreen(object sender, EventArgs e)
@@ -76,6 +78,7 @@ namespace tlotdREMAKEEEEEEE
             {
                 new Items(0, "Cigányverő", 0, 5, 0),
             };
+            lbhatizsak.Items.Add(izsakhatizsak[0].Name);
             //shop
             itemslist = new List<Items>
             {
@@ -95,6 +98,15 @@ namespace tlotdREMAKEEEEEEE
             {
                 lbShop.Items.Add($"{itemslist[i].Name} - Ár: {itemslist[i].Price}");
             }
+
+            moblist = new List<Mobok>
+            {
+                //name, health, damage, penzamitadhamegolod, lvl, xpittvanmar
+                new Mobok("Slime", 20, 5, 300, 1, 50),
+                new Mobok("Skeleton", 40, 10, 400, 2, 60),
+                new Mobok("Goblin", 50, 15, 500, 4, 70),
+                new Mobok("Pók", 80, 20, 700, 5, 80),
+            };
         }
 
         public void ButtonShopNormal(object sender, EventArgs e)
@@ -148,6 +160,11 @@ namespace tlotdREMAKEEEEEEE
 
         public void ShopAccept(object sender, EventArgs e)
         {
+            if(lbShop.SelectedItem == null)
+            {
+                MessageBox.Show("a semmit ne akard már megvenni haver");
+                return;
+            }
             //shopinpg
             switch (lbShop.Items.IndexOf(lbShop.SelectedItem))
             {
@@ -169,6 +186,7 @@ namespace tlotdREMAKEEEEEEE
                         lbhatizsak.Items.Add(itemslist[0].Name);
                         penz -= itemslist[0].Price;
                         lblmoni.Text = $"Pénz: {penz}$";
+                        damage = itemslist[0].Damage;
                     }
                     else
                     {
@@ -196,6 +214,7 @@ namespace tlotdREMAKEEEEEEE
                         lbhatizsak.Items.Add(itemslist[1].Name);
                         penz -= itemslist[1].Price;
                         lblmoni.Text = $"Pénz: {penz}$";
+                        damage = itemslist[1].Damage;
                     }
                     else
                     {
@@ -223,6 +242,7 @@ namespace tlotdREMAKEEEEEEE
                         lbhatizsak.Items.Add(itemslist[2].Name);
                         penz -= itemslist[2].Price;
                         lblmoni.Text = $"Pénz: {penz}$";
+                        damage = itemslist[2].Damage;
                     }
                     else
                     {
@@ -307,6 +327,9 @@ namespace tlotdREMAKEEEEEEE
         public void Eltuntethatizsak(object sender, EventArgs e)
         {
             lbhatizsak.Visible = false;
+            tbinvenroty.Visible = false;
+            pbinventory.Visible = false;
+            lbljelenlegidamage.Visible = false;
         }
         public void EltuntetTextbox(object sender, EventArgs e)
         {
@@ -343,7 +366,6 @@ namespace tlotdREMAKEEEEEEE
 
             tbValasz.Visible = true;
             tbValasz.Clear();
-            tbValasz.BackColor = Color.White;
 
             btnValasz.Visible = true;
             btnjovana.Visible = true;
@@ -395,6 +417,52 @@ namespace tlotdREMAKEEEEEEE
                 tbMondvalamit.Text = i.Lebaszas;
                 tbTip.Visible = false;
             }
+        }
+
+        public void Inventory(object sender, EventArgs e)
+        {
+            pbinventory.Visible = true;
+            tbinvenroty.Visible = true;
+            lbljelenlegidamage.Visible = true;
+            switch (lbhatizsak.Items.IndexOf(lbhatizsak.SelectedItem))
+            {
+                case 0:
+                    pbinventory.Image = tlotdREMAKEEEEEEE.Properties.Resources.ciganykard;
+                    tbinvenroty.Text = "Cigányverő - Sebzés: 5 \n leakartad adni a méh telepen\n aztán végül el tp-ztek egy random városba\n így nemtudtad leadni";
+                    lbljelenlegidamage.Text = $"mostani dmg: {damage}";
+                    break;
+                case 1:
+                    pbinventory.Image = tlotdREMAKEEEEEEE.Properties.Resources.iro;
+                    tbinvenroty.Text = $"Ironkard - Sebzés: {itemslist[0].Damage} \n random kukázott cucc \n kicst eszi a rozsda de nembaj hagyjad";
+                    lbljelenlegidamage.Text = $"mostani dmg: {damage}";
+                    break;
+                case 2:
+                    pbinventory.Image = tlotdREMAKEEEEEEE.Properties.Resources.gyemnat;
+                    tbinvenroty.Text = $"Diakard - Sebzés: {itemslist[1].Damage}\n fuxos kard \n bgyn lennél rég kilopták volna a kezedből";
+                    lbljelenlegidamage.Text = $"mostani dmg: {damage}";
+                    break;
+                case 3:
+                    pbinventory.Image = tlotdREMAKEEEEEEE.Properties.Resources.abszolutmagyarpetrű;
+                    tbinvenroty.Text = $"???? - Sebzés: {itemslist[2].Damage} \n fullos \n há elv ezzel meglehet verni a sárkányt de idk";
+                    lbljelenlegidamage.Text = $"mostani dmg: {damage}";
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        public void ButtonCave(object sender, EventArgs e)
+        {
+            //jatekmegnyitasa
+            btnStartGame.Visible = false;
+            pbMain.Image = null;
+            pbMain.Invalidate();
+            pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
+            btnBcaktoTown.Visible = true;
+            btnIzsakhatizsak.Visible = true;
+            btnHatizsakClose.Visible = true;
+            lblHp.Visible = true;
+            lblmoni.Visible = true;
         }
 
     }

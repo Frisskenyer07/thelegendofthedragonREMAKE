@@ -63,6 +63,16 @@ namespace tlotdREMAKEEEEEEE.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap abszolutmagyarpetrű {
+            get {
+                object obj = ResourceManager.GetObject("abszolutmagyarpetrű", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap abszolutmpkard {
             get {
                 object obj = ResourceManager.GetObject("abszolutmpkard", resourceCulture);
@@ -153,9 +163,29 @@ namespace tlotdREMAKEEEEEEE.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap gyemnat {
+            get {
+                object obj = ResourceManager.GetObject("gyemnat", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap hoszuhealing {
             get {
                 object obj = ResourceManager.GetObject("hoszuhealing", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap iro {
+            get {
+                object obj = ResourceManager.GetObject("iro", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
