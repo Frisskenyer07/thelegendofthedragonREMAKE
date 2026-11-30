@@ -27,16 +27,27 @@ namespace tlotdREMAKEEEEEEE
             btnnebox.Click += EltuntetTextbox;
             btnjodiscount.Click += Shopclear;
             //shop vege
+
             //idk man
             lbhatizsak.SelectedIndexChanged += Inventory;
             //aaaaaa
-            //ez meg cave
 
+            //ez meg cave
+            btnCave.Click += ButtonCave;
+            btnharc.Click += Fight;
+            btnhaggyabeken.Click += Elfutás;
             //cave vege
         }
         private List<Items> itemslist;
         private List<Quiz> quizlist;
         private List<Mobok> moblist;
+        private List<Mobok> defeat = new List<Mobok>();
+        private bool slimedefeat = false;
+        private bool skeletondefeat = false;
+        private bool goblindefeat = false;
+        private bool paokdefeat = false;
+        private bool barnanedefeat = false;
+        private int mobhealth;
         private int damage = 5;
         private int level = 0;
         private int xp = 0;
@@ -102,10 +113,11 @@ namespace tlotdREMAKEEEEEEE
             moblist = new List<Mobok>
             {
                 //name, health, damage, penzamitadhamegolod, lvl, xpittvanmar
-                new Mobok("Slime", 20, 5, 300, 1, 50),
-                new Mobok("Skeleton", 40, 10, 400, 2, 60),
-                new Mobok("Goblin", 50, 15, 500, 4, 70),
-                new Mobok("Pók", 80, 20, 700, 5, 80),
+                new Mobok("Slime", 20, 5, 300, 0, 50),
+                new Mobok("Skeleton", 40, 10, 400, 1, 60),
+                new Mobok("Goblin", 50, 15, 500, 3, 70),
+                new Mobok("Pók", 80, 20, 700, 4, 80),
+                new Mobok("Sárkány", 1000, 30, 10000, 6, 100),
             };
         }
 
@@ -453,7 +465,7 @@ namespace tlotdREMAKEEEEEEE
 
         public void ButtonCave(object sender, EventArgs e)
         {
-            //jatekmegnyitasa
+            //ha it jönek amja mobok vagy valami ja csak display
             btnStartGame.Visible = false;
             pbMain.Image = null;
             pbMain.Invalidate();
@@ -463,7 +475,197 @@ namespace tlotdREMAKEEEEEEE
             btnHatizsakClose.Visible = true;
             lblHp.Visible = true;
             lblmoni.Visible = true;
+            btnhaggyabeken.Visible = true;
+            btnharc.Visible = true;
+
+            //mobkivalasztas
+            if (level == 1 && slimedefeat == false)
+            {
+                pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.cigány;
+                //defeat.Add(moblist[0]);
+                //slimedefeat = true;
+            }
+            else if (level == 3 && skeletondefeat == false)
+            {
+                pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.csont;
+                //defeat.Add(moblist[1]);
+                //skeletondefeat = true;
+            }
+            else if (level == 4 && goblindefeat == false)
+            {
+                pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.goblinvagymi;
+                //defeat.Add(moblist[2]);
+                //goblindefeat = true;
+            }
+            else if (level == 6 && paokdefeat == false)
+            {
+                pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.paokű;
+                //defeat.Add(moblist[3]);
+                //paokdefeat = true;
+            }
+            else if (level == 10 && barnanedefeat == false)
+            {
+                pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.megleszekverveugyerzem;
+                //defeat.Add(moblist[4]);
+                //barnanedefeat = true;
+            }
+            else
+            {
+                pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
+            }
+        }
+        
+        public void Fight(object sender, EventArgs e)
+        {
+            //ez it a sima barlang fight me szopatom magam azt csinaltam traininget is elv de aztán tudja tök majd meglátjuk
+            btnhaggyabeken.Visible = true;
+            btnharc.Visible = true;
+
+            if (level >= 1 && slimedefeat == false)
+            {
+                mobhealth = moblist[0].Health;
+                mobhealth -= damage;
+                hp -= moblist[0].Damage;
+                if (mobhealth <= 0 && hp != 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[0].Name}-t és {moblist[0].Xpittvanmar} xp-t kaptál meg {moblist[0].Penzamitadhamegolod}$-t");
+                    slimedefeat = true;
+                    defeat.Add(moblist[0]);
+                }
+                else if (hp == 0)
+                {
+                    MessageBox.Show("meghaltál");
+                }
+            }
+            if (level >= 3 && skeletondefeat == false)
+            {
+                mobhealth = moblist[1].Health;
+                mobhealth -= damage;
+                hp -= moblist[1].Damage;
+                if (mobhealth <= 0 && hp != 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[1].Name}-t és {moblist[1].Xpittvanmar} xp-t kaptál meg {moblist[1].Penzamitadhamegolod}$-t");
+                    skeletondefeat = true;
+                    defeat.Add(moblist[1]);
+                }
+                else if (hp == 0)
+                {
+                    MessageBox.Show("meghaltál");
+                }
+            }
+            if (level >= 4 && goblindefeat == false)
+            {
+                mobhealth = moblist[2].Health;
+                mobhealth -= damage;
+                hp -= moblist[2].Damage;
+                if (mobhealth <= 0 && hp != 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[2].Name}-t és {moblist[2].Xpittvanmar} xp-t kaptál meg {moblist[2].Penzamitadhamegolod}$-t");
+                    goblindefeat = true;
+                    defeat.Add(moblist[2]);
+                }
+                else if (hp == 0)
+                {
+                    MessageBox.Show("meghaltál");
+                }
+            }
+            if (level >= 6 && paokdefeat == false)
+            {
+                mobhealth = moblist[3].Health;
+                mobhealth -= damage;
+                hp -= moblist[3].Damage;
+                if (mobhealth <= 0 && hp != 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[3].Name}-t és {moblist[3].Xpittvanmar} xp-t kaptál meg {moblist[3].Penzamitadhamegolod}$-t");
+                    paokdefeat = true;
+                    defeat.Add(moblist[3]);
+                }
+                else if (hp == 0)
+                {
+                    MessageBox.Show("meghaltál");
+                }
+            }
+            if (level >= 10 && barnanedefeat == false)
+            {
+                mobhealth = moblist[4].Health;
+                mobhealth -= damage;
+                hp -= moblist[4].Damage;
+                if (mobhealth <= 0 && hp!= 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[4].Name}-t és {moblist[4].Xpittvanmar} xp-t kaptál meg {moblist[4].Penzamitadhamegolod}$-t");
+                    barnanedefeat = true;
+                    defeat.Add(moblist[4]);
+                }
+                else if (hp == 0)
+                {
+                    MessageBox.Show("meghaltál");
+                }
+            }
         }
 
+        private void Elfutás(object sender, EventArgs e)
+        {
+            //jo buzi vagy
+            pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
+            tbMondvalamit.Visible = true;
+            tbMondvalamit.Text = "elfuttottál (jo béna vagy)";
+            btnBcaktoTown.Visible = true;
+            btnharc.Visible = false;
+            btnhaggyabeken.Visible = false;
+            btnjovana.Visible = true;
+        }
+
+        private void Salgotarjan(object sender, EventArgs e)
+        {
+            //na idefigyu ez majdnem ugyanaz mint a felso de esku h nem ugyanaz
+            btnharc.Visible = true;
+            btnhaggyabeken.Visible = true;
+
+            if (level >= 1)
+            {
+                mobhealth = moblist[0].Health;
+                mobhealth -= damage;
+                if (mobhealth <= 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[0].Name}-t és {moblist[0].Xpittvanmar} xp-t kaptál meg {moblist[0].Penzamitadhamegolod}$-t");
+                }
+            }
+            if (level >= 3)
+            {
+                mobhealth = moblist[1].Health;
+                mobhealth -= damage;
+                if (mobhealth <= 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[1].Name}-t és {moblist[1].Xpittvanmar} xp-t kaptál meg {moblist[1].Penzamitadhamegolod}$-t");
+                }
+            }
+            if (level >= 4)
+            {
+                mobhealth = moblist[2].Health;
+                mobhealth -= damage;
+                if (mobhealth <= 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[2].Name}-t és {moblist[2].Xpittvanmar} xp-t kaptál meg {moblist[2].Penzamitadhamegolod}$-t");
+                }
+            }
+            if (level >= 6)
+            {
+                mobhealth = moblist[3].Health;
+                mobhealth -= damage;
+                if (mobhealth <= 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[3].Name}-t és {moblist[3].Xpittvanmar} xp-t kaptál meg {moblist[3].Penzamitadhamegolod}$-t");
+                }
+            }
+            if (level >= 10)
+            {
+                mobhealth = moblist[4].Health;
+                mobhealth -= damage;
+                if (mobhealth <= 0)
+                {
+                    MessageBox.Show($"Kinyiffantottál egy {moblist[4].Name}-t és {moblist[4].Xpittvanmar} xp-t kaptál meg {moblist[4].Penzamitadhamegolod}$-t");
+                }
+            }
+        }
     }
 }

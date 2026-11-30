@@ -52,6 +52,9 @@
             tbinvenroty = new TextBox();
             lbljelenlegidamage = new Label();
             lbCave = new ListBox();
+            btnharc = new Button();
+            btnhaggyabeken = new Button();
+            btnTraining = new Button();
             ((System.ComponentModel.ISupportInitialize)pbMain).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbinventory).BeginInit();
             SuspendLayout();
@@ -70,6 +73,7 @@
             // pbMain
             // 
             pbMain.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pbMain.BackgroundImage = Properties.Resources.cigány;
             pbMain.BackgroundImageLayout = ImageLayout.Zoom;
             pbMain.Cursor = Cursors.No;
             pbMain.Location = new Point(1, 7);
@@ -325,12 +329,45 @@
             lbCave.TabIndex = 25;
             lbCave.Visible = false;
             // 
+            // btnharc
+            // 
+            btnharc.Location = new Point(402, 530);
+            btnharc.Name = "btnharc";
+            btnharc.Size = new Size(118, 35);
+            btnharc.TabIndex = 26;
+            btnharc.Text = "harc";
+            btnharc.UseVisualStyleBackColor = true;
+            // 
+            // btnhaggyabeken
+            // 
+            btnhaggyabeken.Location = new Point(623, 528);
+            btnhaggyabeken.Name = "btnhaggyabeken";
+            btnhaggyabeken.Size = new Size(118, 35);
+            btnhaggyabeken.TabIndex = 27;
+            btnhaggyabeken.Text = "haggyábékén";
+            btnhaggyabeken.UseVisualStyleBackColor = true;
+            btnhaggyabeken.Visible = false;
+            // 
+            // btnTraining
+            // 
+            btnTraining.Anchor = AnchorStyles.Bottom;
+            btnTraining.Location = new Point(686, 528);
+            btnTraining.Name = "btnTraining";
+            btnTraining.Size = new Size(155, 35);
+            btnTraining.TabIndex = 28;
+            btnTraining.Text = "Gym";
+            btnTraining.UseVisualStyleBackColor = true;
+            btnTraining.Visible = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(1180, 606);
+            Controls.Add(btnTraining);
+            Controls.Add(btnhaggyabeken);
+            Controls.Add(btnharc);
             Controls.Add(lbCave);
             Controls.Add(lbljelenlegidamage);
             Controls.Add(pbinventory);
@@ -389,5 +426,8 @@
         private TextBox tbinvenroty;
         private Label lbljelenlegidamage;
         private ListBox lbCave;
+        private Button btnharc;
+        private Button btnhaggyabeken;
+        private Button btnTraining;
     }
 }
