@@ -76,6 +76,7 @@ namespace tlotdREMAKEEEEEEE
             lblmobhp.Visible = false;
             lblxp.Visible = false;
             lbllevel.Visible = false;
+            hp = 100;
         }
 
         public void ButtonActionTitle(object sender, EventArgs e)
@@ -218,7 +219,14 @@ namespace tlotdREMAKEEEEEEE
                     {
                         izsakhatizsak.Add(itemslist[0]);
                         lbhatizsak.Items.Add(itemslist[0].Name);
-                        penz -= itemslist[0].Price;
+                        if (itemslist[0].Price <= 0)
+                        {
+                            return;
+                        }
+                        else 
+                        {
+                            penz -= itemslist[0].Price;
+                        }
                         lblmoni.Text = $"Pénz: {penz}$";
                         damage = itemslist[0].Damage;
                     }
@@ -246,7 +254,14 @@ namespace tlotdREMAKEEEEEEE
                     {
                         izsakhatizsak.Add(itemslist[1]);
                         lbhatizsak.Items.Add(itemslist[1].Name);
-                        penz -= itemslist[1].Price;
+                        if (itemslist[0].Price <= 0)
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            penz -= itemslist[0].Price;
+                        }
                         lblmoni.Text = $"Pénz: {penz}$";
                         damage = itemslist[1].Damage;
                     }
@@ -274,7 +289,14 @@ namespace tlotdREMAKEEEEEEE
                     {
                         izsakhatizsak.Add(itemslist[2]);
                         lbhatizsak.Items.Add(itemslist[2].Name);
-                        penz -= itemslist[2].Price;
+                        if (itemslist[0].Price <= 0)
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            penz -= itemslist[0].Price;
+                        }
                         lblmoni.Text = $"Pénz: {penz}$";
                         damage = itemslist[2].Damage;
                     }
@@ -297,7 +319,14 @@ namespace tlotdREMAKEEEEEEE
                         {
                             hp += itemslist[3].Heal;
                         }
-                        penz -= itemslist[3].Price;
+                        if (itemslist[0].Price <= 0)
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            penz -= itemslist[0].Price;
+                        }
                         lblmoni.Text = $"Pénz: {penz}$";
                         lblHp.Text = $"Hp: {hp}";
                     }
@@ -328,7 +357,14 @@ namespace tlotdREMAKEEEEEEE
                         {
                             hp += itemslist[4].Heal;
                         }
-                        penz -= itemslist[4].Price;
+                        if (itemslist[0].Price <= 0)
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            penz -= itemslist[0].Price;
+                        }
                         lblmoni.Text = $"Pénz: {penz}$";
                         lblHp.Text = $"Hp: {hp}";
                     }
@@ -622,7 +658,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     xp = 0;
@@ -631,7 +667,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 2 && skeletondefeat == false)
+            if (level >= 3 && skeletondefeat == false)
             {
                 tbBeszol.Visible = true;
                 lbllevel.Text = $"Level: {level}";
@@ -664,7 +700,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     xp = 0;
@@ -706,7 +742,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     xp = 0;
@@ -748,7 +784,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     xp = 0;
@@ -790,7 +826,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     xp = 0;
@@ -869,7 +905,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     tbBeszol.Visible = false;
                     lblHp.Text = $"Hp: {hp}";
@@ -909,7 +945,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     tbBeszol.Visible = false;
@@ -951,7 +987,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     tbBeszol.Visible = false;
@@ -993,7 +1029,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     tbBeszol.Visible = false;
@@ -1034,7 +1070,7 @@ namespace tlotdREMAKEEEEEEE
                     lblmoni.Text = $"Pénz: {penz}";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                 }
-                else if (hp == 0)
+                else if (hp <= 0)
                 {
                     lblHp.Text = $"Hp: {hp}";
                     tbBeszol.Visible = false;
@@ -1053,6 +1089,7 @@ namespace tlotdREMAKEEEEEEE
             pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
             btnTraining.Visible = false;
             btnShop.Visible = false;
+            lbCave.Items.Clear();
             for (int i = 0; i < defeat.Count; i++)
             {
                 lbCave.Items.Add($"{defeat[i].Name} - Dmg: {defeat[i].Damage}- Hp: {defeat[i].Health} - Xp: {defeat[i].Xpittvanmar} - Pénz: {defeat[i].Penzamitadhamegolod}$");
