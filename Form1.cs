@@ -77,6 +77,15 @@ namespace tlotdREMAKEEEEEEE
             lblxp.Visible = false;
             lbllevel.Visible = false;
             hp = 100;
+            xp = 0;
+            level = 0;
+            penz = 1000;
+            defeat.Clear();
+            slimedefeat = false;
+            skeletondefeat = false;
+            goblindefeat = false;
+            paokdefeat = false;
+            barnanedefeat = false;
         }
 
         public void ButtonActionTitle(object sender, EventArgs e)
