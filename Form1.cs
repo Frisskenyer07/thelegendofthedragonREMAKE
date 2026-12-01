@@ -574,7 +574,7 @@ namespace tlotdREMAKEEEEEEE
             
 
             //mobkivalasztas
-            if (level == 0 && slimedefeat == false)
+            if (level >= 0 && slimedefeat == false)
             {
                 lblmobhp.Visible = true;
                 mobhealth = moblist[0].Health;
@@ -583,7 +583,7 @@ namespace tlotdREMAKEEEEEEE
                 //defeat.Add(moblist[0]);
                 //slimedefeat = true;
             }
-            else if (level == 3 && skeletondefeat == false)
+            else if (level >= 3 && skeletondefeat == false)
             {
                 lblmobhp.Visible = true;
                 mobhealth = moblist[1].Health;
@@ -592,7 +592,7 @@ namespace tlotdREMAKEEEEEEE
                 //defeat.Add(moblist[1]);
                 //skeletondefeat = true;
             }
-            else if (level == 4 && goblindefeat == false)
+            else if (level >= 4 && goblindefeat == false)
             {
                 lblmobhp.Visible = true;
                 mobhealth = moblist[2].Health;
@@ -601,7 +601,7 @@ namespace tlotdREMAKEEEEEEE
                 //defeat.Add(moblist[2]);
                 //goblindefeat = true;
             }
-            else if (level == 6 && paokdefeat == false)
+            else if (level >= 6 && paokdefeat == false)
             {
                 lblmobhp.Visible = true;
                 mobhealth = moblist[3].Health;
@@ -610,7 +610,7 @@ namespace tlotdREMAKEEEEEEE
                 //defeat.Add(moblist[3]);
                 //paokdefeat = true;
             }
-            else if (level == 10 && barnanedefeat == false)
+            else if (level >= 10 && barnanedefeat == false)
             {
                 lblmobhp.Visible = true;
                 mobhealth = moblist[4].Health;
@@ -653,7 +653,7 @@ namespace tlotdREMAKEEEEEEE
                     defeat.Add(moblist[0]);
                     penz += moblist[0].Penzamitadhamegolod;
                     xp += moblist[0].Xpittvanmar;
-                    if(xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -674,7 +674,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 3 && skeletondefeat == false)
+            else if (level >= 3 && skeletondefeat == false)
             {
                 tbBeszol.Visible = true;
                 lbllevel.Text = $"Level: {level}";
@@ -695,7 +695,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[1].Penzamitadhamegolod;
                     xp += moblist[1].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -716,7 +716,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 4 && goblindefeat == false)
+            else if (level >= 4 && goblindefeat == false)
             {
                 tbBeszol.Visible = true;
                 lbllevel.Text = $"Level: {level}";
@@ -737,7 +737,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[2].Penzamitadhamegolod;
                     xp += moblist[2].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -758,7 +758,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 6 && paokdefeat == false)
+            else if (level >= 6 && paokdefeat == false)
             {
                 tbBeszol.Visible = true;
                 lbllevel.Text = $"Level: {level}";
@@ -779,7 +779,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[3].Penzamitadhamegolod;
                     xp += moblist[3].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -800,7 +800,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 10 && barnanedefeat == false)
+            else if (level >= 10 && barnanedefeat == false)
             {
                 tbBeszol.Visible = true;
                 lbllevel.Text = $"Level: {level}";
@@ -821,7 +821,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[4].Penzamitadhamegolod;
                     xp += moblist[4].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -880,7 +880,7 @@ namespace tlotdREMAKEEEEEEE
             btnHarcmasik.Visible = true;
             lblmobhp.Visible = true;
 
-            if (level >= 0 && slimedefeat == true || lbCave.SelectedIndex == 0)
+            if (slimedefeat == true || lbCave.SelectedIndex == 0)
             {
                 tbBeszol.Visible = true;
                 lblHp.Text = $"Hp: {hp}";
@@ -900,7 +900,7 @@ namespace tlotdREMAKEEEEEEE
                     MessageBox.Show($"Kinyiffantottál egy {moblist[0].Name}-t és {moblist[0].Xpittvanmar} xp-t kaptál meg {moblist[0].Penzamitadhamegolod}$-t");
                     penz += moblist[0].Penzamitadhamegolod;
                     xp += moblist[0].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -920,7 +920,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 2 && skeletondefeat == false || lbCave.SelectedIndex == 1)
+             else if (skeletondefeat == false || lbCave.SelectedIndex == 1)
             {
                 tbBeszol.Visible = true;
                 lbllevel.Text = $"Level: {level}";
@@ -940,7 +940,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[1].Penzamitadhamegolod;
                     xp += moblist[1].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -960,7 +960,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 4 && goblindefeat == false || lbCave.SelectedIndex == 2)
+            else if (goblindefeat == false || lbCave.SelectedIndex == 2)
             {
                 tbBeszol.Visible = true;
                 lblmobhp.Text = $"hp: {mobhealth}";
@@ -982,7 +982,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[2].Penzamitadhamegolod;
                     xp += moblist[2].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -1002,7 +1002,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 6 && paokdefeat == false || lbCave.SelectedIndex == 3)
+            else if (paokdefeat == false || lbCave.SelectedIndex == 3)
             {
                 tbBeszol.Visible = true;
                 lblmobhp.Text = $"hp: {mobhealth}";
@@ -1024,7 +1024,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[3].Penzamitadhamegolod;
                     xp += moblist[3].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
@@ -1044,7 +1044,7 @@ namespace tlotdREMAKEEEEEEE
                     this.TitleScreen(sender, e);
                 }
             }
-            if (level >= 10 && barnanedefeat == false || lbCave.SelectedIndex == 4)
+            else if (barnanedefeat == false || lbCave.SelectedIndex == 4)
             {
                 tbBeszol.Visible = true;
                 lblmobhp.Text = $"hp: {mobhealth}";
@@ -1065,7 +1065,7 @@ namespace tlotdREMAKEEEEEEE
                     mobhealth = 0;
                     penz += moblist[4].Penzamitadhamegolod;
                     xp += moblist[4].Xpittvanmar;
-                    if (xp >= 1000)
+                    while (xp >= 1000)
                     {
                         xp -= 1000;
                         level++;
