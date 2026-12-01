@@ -641,7 +641,7 @@ namespace tlotdREMAKEEEEEEE
                 tbBeszol.Text = "cigány vagy.";
                 hp -= moblist[0].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -685,7 +685,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[1].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -727,7 +727,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[2].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -769,7 +769,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[3].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -811,7 +811,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[4].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -890,7 +890,7 @@ namespace tlotdREMAKEEEEEEE
                 hp -= moblist[0].Damage;
                 lblHp.Text = $"Hp: {hp}";
                 lblmobhp.Text = $"hp: {mobhealth}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -932,7 +932,7 @@ namespace tlotdREMAKEEEEEEE
                 hp -= moblist[1].Damage;
                 lblHp.Text = $"Hp: {hp}";
                 lblmobhp.Text = $"hp: {mobhealth}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -972,7 +972,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[2].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -1014,7 +1014,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[3].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
@@ -1056,7 +1056,7 @@ namespace tlotdREMAKEEEEEEE
                 lblmobhp.Text = $"hp: {mobhealth}";
                 hp -= moblist[4].Damage;
                 lblHp.Text = $"Hp: {hp}";
-                if (hp !<= 0 && mobhealth <= 0)
+                if (hp > 0 && mobhealth <= 0)
                 {
                     lblmobhp.Text = $"hp: 0";
                     tbBeszol.Visible = false;
