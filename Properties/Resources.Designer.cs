@@ -83,6 +83,26 @@ namespace tlotdREMAKEEEEEEE.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap barane {
+            get {
+                object obj = ResourceManager.GetObject("barane", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap bgybuszmeg {
+            get {
+                object obj = ResourceManager.GetObject("bgybuszmeg", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap borosshop {
             get {
                 object obj = ResourceManager.GetObject("borosshop", resourceCulture);
@@ -136,6 +156,16 @@ namespace tlotdREMAKEEEEEEE.Properties {
         internal static System.Drawing.Bitmap csont {
             get {
                 object obj = ResourceManager.GetObject("csont", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap goblingeci {
+            get {
+                object obj = ResourceManager.GetObject("goblingeci", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -213,6 +243,16 @@ namespace tlotdREMAKEEEEEEE.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap paok {
+            get {
+                object obj = ResourceManager.GetObject("paok", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap paokű {
             get {
                 object obj = ResourceManager.GetObject("paokű", resourceCulture);
@@ -226,6 +266,26 @@ namespace tlotdREMAKEEEEEEE.Properties {
         internal static System.Drawing.Bitmap rovidhealingpoti {
             get {
                 object obj = ResourceManager.GetObject("rovidhealingpoti", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap skeleton {
+            get {
+                object obj = ResourceManager.GetObject("skeleton", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap slimak {
+            get {
+                object obj = ResourceManager.GetObject("slimak", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
