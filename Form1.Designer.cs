@@ -55,6 +55,12 @@
             btnharc = new Button();
             btnhaggyabeken = new Button();
             btnTraining = new Button();
+            lblmobhp = new Label();
+            lblxp = new Label();
+            lbllevel = new Label();
+            tbBeszol = new TextBox();
+            btnHarcmasik = new Button();
+            btnjovanahaggya = new Button();
             ((System.ComponentModel.ISupportInitialize)pbMain).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbinventory).BeginInit();
             SuspendLayout();
@@ -73,7 +79,6 @@
             // pbMain
             // 
             pbMain.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pbMain.BackgroundImage = Properties.Resources.cigány;
             pbMain.BackgroundImageLayout = ImageLayout.Zoom;
             pbMain.Cursor = Cursors.No;
             pbMain.Location = new Point(1, 7);
@@ -136,7 +141,7 @@
             // btnShop_Sale
             // 
             btnShop_Sale.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnShop_Sale.Location = new Point(686, 528);
+            btnShop_Sale.Location = new Point(687, 528);
             btnShop_Sale.Name = "btnShop_Sale";
             btnShop_Sale.Size = new Size(155, 35);
             btnShop_Sale.TabIndex = 6;
@@ -147,7 +152,7 @@
             // btnBcaktoTown
             // 
             btnBcaktoTown.Anchor = AnchorStyles.Bottom;
-            btnBcaktoTown.Location = new Point(519, 529);
+            btnBcaktoTown.Location = new Point(526, 528);
             btnBcaktoTown.Name = "btnBcaktoTown";
             btnBcaktoTown.Size = new Size(155, 35);
             btnBcaktoTown.TabIndex = 9;
@@ -209,6 +214,7 @@
             // 
             // lblHp
             // 
+            lblHp.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblHp.AutoSize = true;
             lblHp.Font = new Font("Segoe UI", 15F);
             lblHp.ForeColor = SystemColors.ControlLightLight;
@@ -263,6 +269,7 @@
             // 
             // lblmoni
             // 
+            lblmoni.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblmoni.AutoSize = true;
             lblmoni.Font = new Font("Segoe UI", 15F);
             lblmoni.ForeColor = SystemColors.ControlLightLight;
@@ -331,16 +338,19 @@
             // 
             // btnharc
             // 
-            btnharc.Location = new Point(402, 530);
+            btnharc.Anchor = AnchorStyles.Bottom;
+            btnharc.Location = new Point(386, 528);
             btnharc.Name = "btnharc";
             btnharc.Size = new Size(118, 35);
             btnharc.TabIndex = 26;
             btnharc.Text = "harc";
             btnharc.UseVisualStyleBackColor = true;
+            btnharc.Visible = false;
             // 
             // btnhaggyabeken
             // 
-            btnhaggyabeken.Location = new Point(623, 528);
+            btnhaggyabeken.Anchor = AnchorStyles.Bottom;
+            btnhaggyabeken.Location = new Point(687, 528);
             btnhaggyabeken.Name = "btnhaggyabeken";
             btnhaggyabeken.Size = new Size(118, 35);
             btnhaggyabeken.TabIndex = 27;
@@ -351,7 +361,7 @@
             // btnTraining
             // 
             btnTraining.Anchor = AnchorStyles.Bottom;
-            btnTraining.Location = new Point(686, 528);
+            btnTraining.Location = new Point(687, 528);
             btnTraining.Name = "btnTraining";
             btnTraining.Size = new Size(155, 35);
             btnTraining.TabIndex = 28;
@@ -359,12 +369,89 @@
             btnTraining.UseVisualStyleBackColor = true;
             btnTraining.Visible = false;
             // 
+            // lblmobhp
+            // 
+            lblmobhp.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblmobhp.AutoSize = true;
+            lblmobhp.Font = new Font("Segoe UI", 15F);
+            lblmobhp.ForeColor = SystemColors.ControlLightLight;
+            lblmobhp.Location = new Point(696, 160);
+            lblmobhp.Name = "lblmobhp";
+            lblmobhp.Size = new Size(42, 35);
+            lblmobhp.TabIndex = 29;
+            lblmobhp.Text = "na";
+            lblmobhp.Visible = false;
+            // 
+            // lblxp
+            // 
+            lblxp.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            lblxp.AutoSize = true;
+            lblxp.Font = new Font("Segoe UI", 15F);
+            lblxp.ForeColor = SystemColors.ControlLightLight;
+            lblxp.Location = new Point(836, 568);
+            lblxp.Name = "lblxp";
+            lblxp.Size = new Size(42, 35);
+            lblxp.TabIndex = 30;
+            lblxp.Text = "na";
+            lblxp.Visible = false;
+            // 
+            // lbllevel
+            // 
+            lbllevel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            lbllevel.AutoSize = true;
+            lbllevel.Font = new Font("Segoe UI", 15F);
+            lbllevel.ForeColor = SystemColors.ControlLightLight;
+            lbllevel.Location = new Point(977, 568);
+            lbllevel.Name = "lbllevel";
+            lbllevel.Size = new Size(42, 35);
+            lbllevel.TabIndex = 31;
+            lbllevel.Text = "na";
+            lbllevel.Visible = false;
+            // 
+            // tbBeszol
+            // 
+            tbBeszol.Anchor = AnchorStyles.Right;
+            tbBeszol.Location = new Point(639, 211);
+            tbBeszol.Name = "tbBeszol";
+            tbBeszol.ReadOnly = true;
+            tbBeszol.Size = new Size(239, 27);
+            tbBeszol.TabIndex = 32;
+            tbBeszol.Visible = false;
+            // 
+            // btnHarcmasik
+            // 
+            btnHarcmasik.Anchor = AnchorStyles.Bottom;
+            btnHarcmasik.Location = new Point(386, 528);
+            btnHarcmasik.Name = "btnHarcmasik";
+            btnHarcmasik.Size = new Size(118, 35);
+            btnHarcmasik.TabIndex = 33;
+            btnHarcmasik.Text = "harc";
+            btnHarcmasik.UseVisualStyleBackColor = true;
+            btnHarcmasik.Visible = false;
+            // 
+            // btnjovanahaggya
+            // 
+            btnjovanahaggya.Anchor = AnchorStyles.Bottom;
+            btnjovanahaggya.Location = new Point(687, 528);
+            btnjovanahaggya.Name = "btnjovanahaggya";
+            btnjovanahaggya.Size = new Size(118, 35);
+            btnjovanahaggya.TabIndex = 34;
+            btnjovanahaggya.Text = "haggyábékén";
+            btnjovanahaggya.UseVisualStyleBackColor = true;
+            btnjovanahaggya.Visible = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(1180, 606);
+            Controls.Add(btnjovanahaggya);
+            Controls.Add(btnHarcmasik);
+            Controls.Add(tbBeszol);
+            Controls.Add(lbllevel);
+            Controls.Add(lblxp);
+            Controls.Add(lblmobhp);
             Controls.Add(btnTraining);
             Controls.Add(btnhaggyabeken);
             Controls.Add(btnharc);
@@ -429,5 +516,11 @@
         private Button btnharc;
         private Button btnhaggyabeken;
         private Button btnTraining;
+        private Label lblmobhp;
+        private Label lblxp;
+        private Label lbllevel;
+        private TextBox tbBeszol;
+        private Button btnHarcmasik;
+        private Button btnjovanahaggya;
     }
 }
