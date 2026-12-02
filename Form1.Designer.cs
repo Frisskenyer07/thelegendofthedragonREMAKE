@@ -61,6 +61,7 @@
             tbBeszol = new TextBox();
             btnHarcmasik = new Button();
             btnjovanahaggya = new Button();
+            tbTippGym = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pbMain).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbinventory).BeginInit();
             SuspendLayout();
@@ -330,7 +331,7 @@
             lbCave.BackColor = SystemColors.ActiveCaptionText;
             lbCave.ForeColor = SystemColors.Window;
             lbCave.FormattingEnabled = true;
-            lbCave.Location = new Point(12, 67);
+            lbCave.Location = new Point(12, 237);
             lbCave.Name = "lbCave";
             lbCave.Size = new Size(301, 244);
             lbCave.TabIndex = 25;
@@ -440,12 +441,26 @@
             btnjovanahaggya.UseVisualStyleBackColor = true;
             btnjovanahaggya.Visible = false;
             // 
+            // tbTippGym
+            // 
+            tbTippGym.Anchor = AnchorStyles.Left;
+            tbTippGym.BackColor = SystemColors.ActiveBorder;
+            tbTippGym.Location = new Point(12, 488);
+            tbTippGym.Multiline = true;
+            tbTippGym.Name = "tbTippGym";
+            tbTippGym.ReadOnly = true;
+            tbTippGym.Size = new Size(210, 77);
+            tbTippGym.TabIndex = 35;
+            tbTippGym.Text = "Tipp: ha legyőzted az ellenfelet akkor válaszd ki újra a listából";
+            tbTippGym.Visible = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(1180, 606);
+            Controls.Add(tbTippGym);
             Controls.Add(btnjovanahaggya);
             Controls.Add(btnHarcmasik);
             Controls.Add(tbBeszol);
@@ -522,5 +537,6 @@
         private TextBox tbBeszol;
         private Button btnHarcmasik;
         private Button btnjovanahaggya;
+        private TextBox tbTippGym;
     }
 }
