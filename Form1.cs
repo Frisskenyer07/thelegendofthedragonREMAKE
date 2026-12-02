@@ -557,7 +557,7 @@ namespace tlotdREMAKEEEEEEE
             {
                 tbValasz.BackColor = Color.Green;
                 tbMondvalamit.Text = i.Dicseret;
-                quizlist.RemoveAt(randomszam);
+                quizlist.Remove(i);
                 for(int x = 0; x < itemslist.Count; x++)
                 {
                     if(itemslist[x].Price > 0)
