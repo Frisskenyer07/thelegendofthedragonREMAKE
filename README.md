@@ -1,3 +1,5 @@
+izébe müködik csak 26insidersbe!!!
+
 penztartol valo tavozas utan reklamaciot nem fogadok el >:(
 
 backstory:
@@ -10,3 +12,5 @@ a goat a shop owner, jokat lehet vele dumálni és cserébe ad ajikat ha beszél
 az egész game egy lázálom igazából
 
 nemtudom hogy lehet normálisan írni ebbe a fosba engedjük el
+
+
