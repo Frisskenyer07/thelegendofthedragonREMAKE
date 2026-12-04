@@ -28,11 +28,8 @@ namespace tlotdREMAKEEEEEEE
             //
             //quiz
             btnjovana.Click += EltuntetTextbox;
-            lblHp.Text = $"Hp: {hp}";
-            lblmoni.Text = $"Pénz: {penz}$";
             btnShop_Sale.Click += Quiza;
             btnValasz.Click += QuizValasz;
-            btnjovana.Click += EltuntetTextbox;
             btnnebox.Click += EltuntetTextbox;
             btnjodiscount.Click += Shopclear;
             //
@@ -53,6 +50,7 @@ namespace tlotdREMAKEEEEEEE
         private List<Mobok> moblist;
         private List<Mobok> defeat = new List<Mobok>();
         private List<Items> izsakhatizsak;
+        private List<Quiz> quizmegoldva = new List<Quiz>();
         private bool slimedefeat = false;
         private bool skeletondefeat = false;
         private bool goblindefeat = false;
@@ -65,6 +63,7 @@ namespace tlotdREMAKEEEEEEE
         private int penz = 1000;
         private int hp = 100;
         private int randomszam;
+        private int c = 9;
 
         public void TitleScreen(object sender, EventArgs e)
         {
@@ -93,7 +92,7 @@ namespace tlotdREMAKEEEEEEE
             pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.town;
             //
             //btnek
-            if (level == 0 && slimedefeat == false || level >= 2 && skeletondefeat == false || level >= 4 && goblindefeat == false || level >= 6 && paokdefeat == false || level >= 10 && barnanedefeat == false)
+            if (level == 0 && slimedefeat == false || level >= 3 && skeletondefeat == false || level >= 4 && goblindefeat == false || level >= 6 && paokdefeat == false || level >= 10 && barnanedefeat == false)
             {
                 btnCave.Visible = true;
             }
@@ -115,6 +114,8 @@ namespace tlotdREMAKEEEEEEE
             lbllevel.Text = $"Level: {level}";
             lblxp.Text = $"Xp: {xp}";
             lblmoni.Text = $"pénz: {penz}$";
+            hp = 100;
+            lblHp.Text = $"Hp:{hp}";
         }
 
         public void Loadin(object sender, EventArgs e)
@@ -127,9 +128,9 @@ namespace tlotdREMAKEEEEEEE
             {
                 new Items(1, "Ironkard", 2000, 10, 0),
                 new Items(2, "Diakard", 4000, 20, 0),
-                new Items(3, "????", 10000, 100, 0),
-                new Items(4, "krumpli (30hpt ad)", 1000, 0, 30),
-                new Items(5, "kenyér (60hpt ad)", 3000, 0, 60)
+                new Items(3, "????", 10000, 210, 0),
+                new Items(4, "krumpli (30hpt ad)", 2000, 0, 30),
+                new Items(5, "kenyér (60hpt ad)", 4000, 0, 60)
             };
 
             for(int i = 0; i < itemslist.Count - 3; i++)
@@ -146,12 +147,27 @@ namespace tlotdREMAKEEEEEEE
             moblist = new List<Mobok>
             {
                 //name, health, damage, penzamitadhamegolod, lvl, xpittvanmar
-                new Mobok("Slime", 20, 5, 300, 0, 50),
-                new Mobok("Skeleton", 40, 10, 400, 3, 60),
-                new Mobok("Goblin", 50, 15, 500, 4, 70),
-                new Mobok("Pók", 80, 20, 700, 6, 80),
-                new Mobok("Sárkány", 1000, 30, 10000, 10, 100),
+                new Mobok("Slime", 20, 10, 300, 0, 100),
+                new Mobok("Skeleton", 40, 15, 400, 3, 150),
+                new Mobok("Goblin", 50, 20, 500, 4, 200),
+                new Mobok("Pók", 80, 30, 600, 6, 300),
+                new Mobok("Sárkány", 1000, 20, 1000, 10, 1000),
             };
+            //
+            //quiz feltöltése
+            quizlist = new List<Quiz>
+            {
+                new Quiz(0, "Mennyi 2+2?", "4", "Szuper", "AZZ komoly", 100),
+                new Quiz(1, "Milyen betűvel írjuk a fieldeket?", "kicsi", "Nagyon jó", "Még mindig nem megy?", 200),
+                new Quiz(2, "Melyik a legjobb programozási nyelv?", "c#", "Helyes", "Végülis valid opinion", 100),
+                new Quiz(3, "Ki a goat?", "maga", ":)", ":(", 500),
+                new Quiz(4, "Mennyi 5-3?", "2", "Szuper", "AZZ komoly", 100),
+                new Quiz(5, "Melyik gombbal megyünk a kód-behind nézetbe?", "f7", "Na ammár valami", ">:(", 50),
+                new Quiz(6, "Hogy hívják a nemoban a narancs-fehér csikos kishalat?", "nemo", "Aztaaa", "Guy", 100),
+                new Quiz(7, "Mi drenko fursonája?", "oroszlán", "amúgy hellnaw", "inkább ne is akard tudni", 50),
+                new Quiz(8, "Milyen szinü az olasz zászló?", "zöldfehérpiros", "Gratulálok elvtárs", "Irány a gulag öcsi", 100),
+            };
+            //
         }
 
         public void ButtonShopNormal(object sender, EventArgs e)
@@ -171,6 +187,7 @@ namespace tlotdREMAKEEEEEEE
             btnShop_Sale.Visible = true;
             btnBcaktoTown.Visible = true;
             btnHatizsakClose.Visible = true;
+            btnTraining.Visible = false;
             //
             //lbl
             lblHp.Visible = true;
@@ -426,10 +443,10 @@ namespace tlotdREMAKEEEEEEE
         {
             //ah shi here we go again
             //btn
+            btnjovanahaggya.Visible = false;
             btnjodiscount.Visible = false;
             btnjovana.Visible = false;
             btnValasz.Visible = false;
-            tbTippGym.Visible = false;
             btnIzsakhatizsak.Visible = true;
             btnShop.Visible = true;
             btnShop_Accept.Visible = false;
@@ -439,7 +456,7 @@ namespace tlotdREMAKEEEEEEE
             btnhaggyabeken.Visible = false;
             btnharc.Visible = false;
             btnHarcmasik.Visible = false;
-            if (level == 0 && slimedefeat == false || level >= 2 && skeletondefeat == false || level >= 4 && goblindefeat == false || level >= 6 && paokdefeat == false || level >= 10 && barnanedefeat == false)
+            if (level == 0 && slimedefeat == false || level >= 3 && skeletondefeat == false || level >= 4 && goblindefeat == false || level >= 6 && paokdefeat == false || level >= 10 && barnanedefeat == false)
             {
                 btnCave.Visible = true;
             }
@@ -500,35 +517,28 @@ namespace tlotdREMAKEEEEEEE
 
         public void Quiza(object sender, EventArgs e)
         {
-            quizlist = new List<Quiz>
-            {
-                new Quiz(0, "Mennyi 2+2?", "4", "Szuper", "AZZ komoly", 100),
-                new Quiz(1, "Milyen betűvel írjuk a fieldeket?", "nagy", "Nagyon jó", "Még mindig nem megy?", 200),
-                new Quiz(2, "Melyik a legjobb programozási nyelv?", "c#", "Helyes", "Végülis valid opinion", 100),
-                new Quiz(3, "Ki a goat?", "maga", ":)", ":(", 500),
-                new Quiz(4, "Mennyi 5-3?", "2", "Szuper", "AZZ komoly", 10),
-                new Quiz(5, "Melyik gombbal megyünk a kód-behind nézetbe?", "f7", "Na ammár valami", ">:(", 20),
-                new Quiz(6, "Hogy hívják a nemoban a narancs-fehér csikos kishalat?", "nemo", "Aztaaa", "Guy", 20),
-                new Quiz(7, "Mi drenko fursonája?", "oroszlán", "amúgy hellnaw", "inkább ne is akard tudni", 50),
-                new Quiz(8, "Milyen szinü az olasz zászló?", "zöldfehérpiros", "Gratulálok elvtárs", "Irány a gulag öcsi", 20),
-            };
-
-            Random rnd = new Random();
-            randomszam = rnd.Next(0, quizlist.Count);
             //tb
             tbMondvalamit.Visible = true;
             tbValasz.Visible = true;
-            tbTip.Visible = true;
+            tbTip.Visible = false;
             //
             //btn
             btnValasz.Visible = true;
-            btnjovana.Visible = true;
+            btnjovana.Visible = false;
             //
+
             if (quizlist.Count == 0)
             {
                 tbMondvalamit.Text = $"Kifogytam a kérdésekböl :(";
-                return; 
+                btnValasz.Visible = false;
+                btnjovana.Visible = true;
+                tbTip.Visible = false;
+                tbValasz.Visible = false;
+                return;
             }
+
+            Random rnd = new Random();
+            randomszam = rnd.Next(0, c);
             tbMondvalamit.Text = quizlist[randomszam].Kvescson;
             tbValasz.Clear();
             tbValasz.BackColor = Color.White;
@@ -562,14 +572,14 @@ namespace tlotdREMAKEEEEEEE
 
         public void QuizValasz(object sender, EventArgs e)
         {
-            //release me from this hell
             Quiz i = quizlist[randomszam] as Quiz;
-            if (tbValasz.Text == i.Kvescsonvalasz)
+            if (tbValasz.Text.Trim().ToLower().Replace(" ", "") == i.Kvescsonvalasz)
             {
+                c--;
+                quizlist.RemoveAt(randomszam);
                 tbValasz.BackColor = Color.Green;
                 tbMondvalamit.Text = i.Dicseret;
-                quizlist.Remove(i);
-                for(int x = 0; x < itemslist.Count; x++)
+                for (int x = 0; x < itemslist.Count; x++)
                 {
                     if(itemslist[x].Price > 0)
                     {
@@ -590,6 +600,7 @@ namespace tlotdREMAKEEEEEEE
             {
                 tbValasz.BackColor = Color.Red;
                 tbMondvalamit.Text = i.Lebaszas;
+                btnjovana.Visible = true;
                 tbTip.Visible = false;
                 btnValasz.Visible = false;
             }
@@ -629,13 +640,14 @@ namespace tlotdREMAKEEEEEEE
 
         public void ButtonCave(object sender, EventArgs e)
         {
-            //ha it jönek amja mobok vagy valami ja csak display
+            //ha it jönek amja mobok vagy valami
             //img
             pbMain.Image = null;
             pbMain.Invalidate();
             pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.Cave;
             //
             //btn
+            btnTraining.Visible = false;
             btnhaggyabeken.Visible = true;
             btnharc.Visible = true;
             btnShop.Visible = false;
@@ -653,6 +665,8 @@ namespace tlotdREMAKEEEEEEE
             if (level >= 0 && slimedefeat == false)
             {
                 lblmobhp.Visible = true;
+                tbBeszol.Visible = true;
+                tbBeszol.Text = "cigány vagy.";
                 mobhealth = moblist[0].Health;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.cigány;
@@ -660,6 +674,8 @@ namespace tlotdREMAKEEEEEEE
             else if (level >= 3 && skeletondefeat == false)
             {
                 lblmobhp.Visible = true;
+                tbBeszol.Visible = true;
+                tbBeszol.Text = "olyan csillogás van a szemedbe amilyet a meleg európai pornóban láttam csak egy faszi szemében.";
                 mobhealth = moblist[1].Health;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.csont;
@@ -667,6 +683,8 @@ namespace tlotdREMAKEEEEEEE
             else if (level >= 4 && goblindefeat == false)
             {
                 lblmobhp.Visible = true;
+                tbBeszol.Visible = true;
+                tbBeszol.Text = "Olyan dagadt vagy könnyebb átlépni mint megkerülni.";
                 mobhealth = moblist[2].Health;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.goblinvagymi;
@@ -674,6 +692,8 @@ namespace tlotdREMAKEEEEEEE
             else if (level >= 6 && paokdefeat == false)
             {
                 lblmobhp.Visible = true;
+                tbBeszol.Visible = true;
+                tbBeszol.Text = "Olyan vagy mint templomban az utálatos kép.";
                 mobhealth = moblist[3].Health;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.paokű;
@@ -681,6 +701,8 @@ namespace tlotdREMAKEEEEEEE
             else if (level >= 10 && barnanedefeat == false)
             {
                 lblmobhp.Visible = true;
+                tbBeszol.Visible = true;
+                tbBeszol.Text = "Több AI-t használtál mint ami a feladatban megvolt adva.";
                 mobhealth = moblist[4].Health;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.megleszekverveugyerzem;
@@ -704,7 +726,6 @@ namespace tlotdREMAKEEEEEEE
                 lblHp.Text = $"Hp: {hp}";
                 mobhealth -= damage;
                 lblmobhp.Text = $"hp: {mobhealth}";
-                tbBeszol.Text = "cigány vagy.";
                 if(mobhealth > 0)
                 {
                     hp -= moblist[0].Damage;
@@ -714,6 +735,7 @@ namespace tlotdREMAKEEEEEEE
                 {
                     lblmobhp.Text = $"hp: 0";
                     btnjovana.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     tbBeszol.Visible = false;
                     btnharc.Visible = false;
                     lblmobhp.Visible = false;
@@ -743,7 +765,6 @@ namespace tlotdREMAKEEEEEEE
                     btnjovanahaggya.Visible = false;
                     btnhaggyabeken.Visible = false;
                     btnHarcmasik.Visible = false;
-                    tbTippGym.Visible = false;
                     lblmobhp.Visible = false;
                     lblmoni.Visible = false;
                     lblHp.Visible = false;
@@ -771,7 +792,6 @@ namespace tlotdREMAKEEEEEEE
                 lblxp.Text = $"Xp: {xp}";
                 mobhealth -= damage;
                 lblHp.Text = $"Hp: {hp}";
-                tbBeszol.Text = "olyan csillogás van a szemedbe amilyet a meleg európai pornóban láttam csak egy faszi szemében.";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
                 {
@@ -785,6 +805,7 @@ namespace tlotdREMAKEEEEEEE
                     btnhaggyabeken.Visible = false;
                     tbBeszol.Visible = false;
                     btnharc.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     lblmobhp.Visible = false;
                     MessageBox.Show($"Kinyiffantottál egy {moblist[1].Name}-t és {moblist[1].Xpittvanmar} xp-t kaptál meg {moblist[1].Penzamitadhamegolod}$-t");
                     skeletondefeat = true;
@@ -810,7 +831,6 @@ namespace tlotdREMAKEEEEEEE
                     tbBeszol.Visible = false;
                     btnhaggyabeken.Visible = false;
                     btnjovanahaggya.Visible = false;
-                    tbTippGym.Visible = false;
                     btnHarcmasik.Visible = false;
                     lblmobhp.Visible = false;
                     lblmoni.Visible = false;
@@ -839,7 +859,6 @@ namespace tlotdREMAKEEEEEEE
                 lblxp.Text = $"Xp: {xp}";
                 lblHp.Text = $"Hp: {hp}";
                 mobhealth -= damage;
-                tbBeszol.Text = "Olyan dagadt vagy könnyebb átlépni mint megkerülni.";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
                 {
@@ -852,6 +871,7 @@ namespace tlotdREMAKEEEEEEE
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
                     btnharc.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     btnhaggyabeken.Visible = false;
                     lblmobhp.Visible = false;
                     MessageBox.Show($"Kinyiffantottál egy {moblist[2].Name}-t és {moblist[2].Xpittvanmar} xp-t kaptál meg {moblist[2].Penzamitadhamegolod}$-t");
@@ -879,7 +899,6 @@ namespace tlotdREMAKEEEEEEE
                     btnjovanahaggya.Visible = false;
                     btnhaggyabeken.Visible = false;
                     btnHarcmasik.Visible = false;
-                    tbTippGym.Visible = false;
                     lblmobhp.Visible = false;
                     lblmoni.Visible = false;
                     lblHp.Visible = false;
@@ -907,7 +926,6 @@ namespace tlotdREMAKEEEEEEE
                 lblxp.Text = $"Xp: {xp}";
                 lblHp.Text = $"Hp: {hp}";
                 mobhealth -= damage;
-                tbBeszol.Text = "Olyan vagy mint templomban az utálatos kép.";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
                 {
@@ -920,6 +938,7 @@ namespace tlotdREMAKEEEEEEE
                     btnjovana.Visible = false;
                     btnhaggyabeken.Visible = false;
                     tbBeszol.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     btnharc.Visible = false;
                     lblmobhp.Visible = false;
                     MessageBox.Show($"Kinyiffantottál egy {moblist[3].Name}-t és {moblist[3].Xpittvanmar} xp-t kaptál meg {moblist[3].Penzamitadhamegolod}$-t");
@@ -946,7 +965,6 @@ namespace tlotdREMAKEEEEEEE
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
                     btnhaggyabeken.Visible = false;
-                    tbTippGym.Visible = false;
                     btnHarcmasik.Visible = false;
                     lblmobhp.Visible = false;
                     lblmoni.Visible = false;
@@ -975,7 +993,6 @@ namespace tlotdREMAKEEEEEEE
                 lblxp.Text = $"Xp: {xp}";
                 lblHp.Text = $"Hp: {hp}";
                 mobhealth -= damage;
-                tbBeszol.Text = "Több AI-t használtál mint ami a feladatban megvolt adva.";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
                 {
@@ -988,6 +1005,7 @@ namespace tlotdREMAKEEEEEEE
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
                     btnharc.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     btnhaggyabeken.Visible = false;
                     lblmobhp.Visible = false;
                     MessageBox.Show($"Kinyiffantottál egy {moblist[4].Name}-t és {moblist[4].Xpittvanmar} xp-t kaptál meg {moblist[4].Penzamitadhamegolod}$-t");
@@ -1015,7 +1033,6 @@ namespace tlotdREMAKEEEEEEE
                     btnjovanahaggya.Visible = false;
                     btnHarcmasik.Visible = false;
                     btnhaggyabeken.Visible = false;
-                    tbTippGym.Visible = false;
                     lblmobhp.Visible = false;
                     lblmoni.Visible = false;
                     lblHp.Visible = false;
@@ -1068,17 +1085,12 @@ namespace tlotdREMAKEEEEEEE
             //na idefigyu ez majdnem ugyanaz mint a felso de esku h nem ugyanaz meg ez tarining ugye aze nem ugyanaz,
             //DE NEKEM NE VITATKOZZÁ (igen skizofrén vagyok)
             tbMondvalamit.Visible = false;
-            btnjovanahaggya.Visible = false;
+            btnjovanahaggya.Visible = true;
             tbBeszol.Visible = false;
             btnHarcmasik.Visible = true;
             lblmobhp.Visible = false;
             int selectedIndex = lbCave.SelectedIndex;
             if (selectedIndex < 0 || selectedIndex >= defeat.Count)
-            {
-                MessageBox.Show("Válassz ki egy ellenfelet a listából!");
-                return;
-            }
-            if(selectedIndex > 0 && selectedIndex <= defeat.Count)
             {
                 MessageBox.Show("Válassz ki egy ellenfelet a listából!");
                 return;
@@ -1092,7 +1104,6 @@ namespace tlotdREMAKEEEEEEE
                 lblHp.Text = $"Hp: {hp}";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 mobhealth -= damage;
-                tbBeszol.Text = "cigány vagy.";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
                 {
@@ -1101,10 +1112,12 @@ namespace tlotdREMAKEEEEEEE
                 }
                 if (hp > 0 && mobhealth <= 0)
                 {
+                    pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                     lblmobhp.Text = $"hp: 0";
                     btnjovanahaggya.Visible = false;
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     btnjovanahaggya.Visible = false;
                     btnhaggyabeken.Visible = false;
                     lblmobhp.Visible = false;
@@ -1121,6 +1134,7 @@ namespace tlotdREMAKEEEEEEE
                     lblxp.Text = $"Xp: {xp}";
                     lblHp.Text = $"Hp: {hp}";
                     lblmoni.Text = $"Pénz: {penz}";
+                    lbCave.SelectedItem = null;
                 }
                 else if (hp <= 0)
                 {
@@ -1129,7 +1143,6 @@ namespace tlotdREMAKEEEEEEE
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
                     btnHarcmasik.Visible = false;
-                    tbTippGym.Visible = false;
                     lblmobhp.Visible = false;
                     lblmoni.Visible = false;
                     lblHp.Visible = false;
@@ -1159,7 +1172,6 @@ namespace tlotdREMAKEEEEEEE
                 lbllevel.Text = $"Level: {level}";
                 lblxp.Text = $"Xp: {xp}";
                 mobhealth -= damage;
-                tbBeszol.Text = "olyan csillogás van a szemedbe amilyet a meleg európai pornóban láttam csak egy faszi szemében.";
                 lblHp.Text = $"Hp: {hp}";
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
@@ -1169,11 +1181,13 @@ namespace tlotdREMAKEEEEEEE
                 }
                 if (hp > 0 && mobhealth <= 0)
                 {
+                    pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                     lblmobhp.Text = $"hp: 0";
                     btnjovanahaggya.Visible = false;
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
                     btnhaggyabeken.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     btnjovanahaggya.Visible = false;
                     lblmobhp.Visible = false;
                     MessageBox.Show($"Kinyiffantottál egy {moblist[1].Name}-t és {moblist[1].Xpittvanmar} xp-t kaptál meg {moblist[1].Penzamitadhamegolod}$-t");
@@ -1189,6 +1203,7 @@ namespace tlotdREMAKEEEEEEE
                     lbllevel.Text = $"Level: {level}";
                     lblHp.Text = $"Hp: {hp}";
                     lblmoni.Text = $"Pénz: {penz}";
+                    lbCave.SelectedItem = null;
                 }
                 else if (hp <= 0)
                 {
@@ -1196,7 +1211,6 @@ namespace tlotdREMAKEEEEEEE
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
-                    tbTippGym.Visible = false;
                     btnHarcmasik.Visible = false;
                     lblmobhp.Visible = false;
                     btnhaggyabeken.Visible = false;
@@ -1227,7 +1241,6 @@ namespace tlotdREMAKEEEEEEE
                 lbllevel.Text = $"Level: {level}";
                 lblxp.Text = $"Xp: {xp}";
                 lblHp.Text = $"Hp: {hp}";
-                tbBeszol.Text = "Olyan dagadt vagy könnyebb átlépni mint megkerülni.";
                 mobhealth -= damage;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
@@ -1237,10 +1250,12 @@ namespace tlotdREMAKEEEEEEE
                 }
                 if (hp > 0 && mobhealth <= 0)
                 {
+                    pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                     lblmobhp.Text = $"hp: 0";
                     btnjovanahaggya.Visible = false;
                     btnjovana.Visible = false;
                     btnhaggyabeken.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
                     lblmobhp.Visible = false;
@@ -1257,6 +1272,7 @@ namespace tlotdREMAKEEEEEEE
                     lblxp.Text = $"Xp: {xp}";
                     lblHp.Text = $"Hp: {hp}";
                     lblmoni.Text = $"Pénz: {penz}";
+                    lbCave.SelectedItem = null;
                 }
                 else if (hp <= 0)
                 {
@@ -1266,7 +1282,6 @@ namespace tlotdREMAKEEEEEEE
                     btnjovanahaggya.Visible = false;
                     btnHarcmasik.Visible = false;
                     btnhaggyabeken.Visible = false;
-                    tbTippGym.Visible = false;
                     lblmobhp.Visible = false;
                     lblxp.Visible = false;
                     lbCave.Visible = false;
@@ -1294,7 +1309,6 @@ namespace tlotdREMAKEEEEEEE
                 lbllevel.Text = $"Level: {level}";
                 lblxp.Text = $"Xp: {xp}";
                 lblHp.Text = $"Hp: {hp}";
-                tbBeszol.Text = "Olyan vagy mint templomban az utálatos kép.";
                 mobhealth -= damage;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
@@ -1304,10 +1318,12 @@ namespace tlotdREMAKEEEEEEE
                 }
                 if (hp > 0 && mobhealth <= 0)
                 {
+                    pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                     lblmobhp.Text = $"hp: 0";
                     btnjovanahaggya.Visible = false;
                     btnjovana.Visible = false;
                     btnhaggyabeken.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
                     lblmobhp.Visible = false;
@@ -1324,6 +1340,7 @@ namespace tlotdREMAKEEEEEEE
                     lbllevel.Text = $"Level: {level}";
                     lblHp.Text = $"Hp: {hp}";
                     lblmoni.Text = $"Pénz: {penz}";
+                    lbCave.SelectedItem = null;
                 }
                 else if (hp <= 0)
                 {
@@ -1331,7 +1348,6 @@ namespace tlotdREMAKEEEEEEE
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
-                    tbTippGym.Visible = false;
                     btnHarcmasik.Visible = false;
                     lblmobhp.Visible = false;
                     lbCave.Visible = false;
@@ -1362,7 +1378,6 @@ namespace tlotdREMAKEEEEEEE
                 lbllevel.Text = $"Level: {level}";
                 lblxp.Text = $"Xp: {xp}";
                 lblHp.Text = $"Hp: {hp}";
-                tbBeszol.Text = "Több AI-t használtál mint ami a feladatban megvolt adva.";
                 mobhealth -= damage;
                 lblmobhp.Text = $"hp: {mobhealth}";
                 if (mobhealth > 0)
@@ -1372,10 +1387,12 @@ namespace tlotdREMAKEEEEEEE
                 }
                 if (hp > 0 && mobhealth <= 0)
                 {
+                    pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
                     lblmobhp.Text = $"hp: 0";
                     btnjovanahaggya.Visible = false;
                     btnjovana.Visible = false;
                     tbBeszol.Visible = false;
+                    btnBcaktoTown.Visible = true;
                     btnhaggyabeken.Visible = false;
                     btnjovanahaggya.Visible = false;
                     lblmobhp.Visible = false;
@@ -1392,12 +1409,12 @@ namespace tlotdREMAKEEEEEEE
                     lblxp.Text = $"Xp: {xp}";
                     lblHp.Text = $"Hp: {hp}";
                     lblmoni.Text = $"Pénz: {penz}";
+                    lbCave.SelectedItem = null;
                 }
                 else if (hp <= 0)
                 {
                     btnjovanahaggya.Visible = false;
                     btnjovana.Visible = false;
-                    tbTippGym.Visible = false;
                     tbBeszol.Visible = false;
                     btnjovanahaggya.Visible = false;
                     btnHarcmasik.Visible = false;
@@ -1428,6 +1445,7 @@ namespace tlotdREMAKEEEEEEE
         public void Bgybuszmegloadin(object sender, EventArgs e)
         {
             tbMondvalamit.Visible = false;
+            btnjovanahaggya.Visible = false;
             lbCave.Visible = true;
             btnHarcmasik.Visible = true;
             btnhaggyabeken.Visible = false;
@@ -1435,7 +1453,6 @@ namespace tlotdREMAKEEEEEEE
             pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.bgybuszmeg;
             btnTraining.Visible = false;
             btnShop.Visible = false;
-            tbTippGym.Visible = true;
             lbCave.Items.Clear();
             for (int i = 0; i < defeat.Count; i++)
             {
@@ -1444,7 +1461,6 @@ namespace tlotdREMAKEEEEEEE
         }
         public void BgybuszmegChoose(object sender, EventArgs e)
         {
-            tbTippGym.Visible = true;
             tbMondvalamit.Visible = false;
             lbCave.Visible = true;
             //ez ize amugy a mobok kiválasztása a listboxban, hogy melyiket akarod verni, de ez csak display
@@ -1456,33 +1472,44 @@ namespace tlotdREMAKEEEEEEE
                 MessageBox.Show("Válassz ki egy ellenfelet a listából!");
                 return;
             }
+            btnjovanahaggya.Visible = true;
             switch (lbCave.Items.IndexOf(lbCave.SelectedItem))
             {
                 case 0:
                     lblmobhp.Visible = true;
+                    tbBeszol.Visible = true;
+                    tbBeszol.Text = "cigány vagy.";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.slimak;
                     mobhealth = moblist[0].Health;
                     lblmobhp.Text = $"hp: {mobhealth}";
                     break;
                 case 1:
                     lblmobhp.Visible = true;
+                    tbBeszol.Visible = true;
+                    tbBeszol.Text = "olyan csillogás van a szemedbe amilyet a meleg európai pornóban láttam csak egy faszi szemében.";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.skeleton;
                     mobhealth = moblist[1].Health;
                     lblmobhp.Text = $"hp: {mobhealth}";
                     break;
                 case 2:
                     lblmobhp.Visible = true;
+                    tbBeszol.Visible = true;
+                    tbBeszol.Text = "Olyan dagadt vagy könnyebb átlépni mint megkerülni.";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.goblingeci;
                     mobhealth = moblist[2].Health;
                     lblmobhp.Text = $"hp: {mobhealth}";
                     break;
                 case 3:
                     lblmobhp.Visible = true;
+                    tbBeszol.Visible = true;
+                    tbBeszol.Text = "Olyan vagy mint templomban az utálatos kép.";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.paok;
                     mobhealth = moblist[3].Health;
                     lblmobhp.Text = $"hp: {mobhealth}";
                     break;
                 case 4:lblmobhp.Visible = true;
+                    tbBeszol.Visible = true;
+                    tbBeszol.Text = "Több AI-t használtál mint ami a feladatban megvolt adva.";
                     pbMain.Image = tlotdREMAKEEEEEEE.Properties.Resources.barane;
                     mobhealth = moblist[4].Health;
                     lblmobhp.Text = $"hp: {mobhealth}";

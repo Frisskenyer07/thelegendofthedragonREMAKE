@@ -61,7 +61,6 @@
             tbBeszol = new TextBox();
             btnHarcmasik = new Button();
             btnjovanahaggya = new Button();
-            tbTippGym = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pbMain).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbinventory).BeginInit();
             SuspendLayout();
@@ -194,10 +193,11 @@
             // tbMondvalamit
             // 
             tbMondvalamit.Anchor = AnchorStyles.Right;
-            tbMondvalamit.Location = new Point(639, 244);
+            tbMondvalamit.Location = new Point(639, 211);
+            tbMondvalamit.Multiline = true;
             tbMondvalamit.Name = "tbMondvalamit";
             tbMondvalamit.ReadOnly = true;
-            tbMondvalamit.Size = new Size(256, 27);
+            tbMondvalamit.Size = new Size(256, 60);
             tbMondvalamit.TabIndex = 13;
             tbMondvalamit.Visible = false;
             // 
@@ -259,7 +259,7 @@
             // 
             // btnjodiscount
             // 
-            btnjodiscount.Anchor = AnchorStyles.Right;
+            btnjodiscount.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             btnjodiscount.Location = new Point(766, 405);
             btnjodiscount.Name = "btnjodiscount";
             btnjodiscount.Size = new Size(69, 27);
@@ -362,7 +362,7 @@
             // btnTraining
             // 
             btnTraining.Anchor = AnchorStyles.Bottom;
-            btnTraining.Location = new Point(687, 528);
+            btnTraining.Location = new Point(526, 529);
             btnTraining.Name = "btnTraining";
             btnTraining.Size = new Size(155, 35);
             btnTraining.TabIndex = 28;
@@ -413,9 +413,10 @@
             // 
             tbBeszol.Anchor = AnchorStyles.Right;
             tbBeszol.Location = new Point(639, 211);
+            tbBeszol.Multiline = true;
             tbBeszol.Name = "tbBeszol";
             tbBeszol.ReadOnly = true;
-            tbBeszol.Size = new Size(239, 27);
+            tbBeszol.Size = new Size(239, 60);
             tbBeszol.TabIndex = 32;
             tbBeszol.Visible = false;
             // 
@@ -441,26 +442,12 @@
             btnjovanahaggya.UseVisualStyleBackColor = true;
             btnjovanahaggya.Visible = false;
             // 
-            // tbTippGym
-            // 
-            tbTippGym.Anchor = AnchorStyles.Left;
-            tbTippGym.BackColor = SystemColors.ActiveBorder;
-            tbTippGym.Location = new Point(12, 488);
-            tbTippGym.Multiline = true;
-            tbTippGym.Name = "tbTippGym";
-            tbTippGym.ReadOnly = true;
-            tbTippGym.Size = new Size(210, 77);
-            tbTippGym.TabIndex = 35;
-            tbTippGym.Text = "Tipp: ha legyőzted az ellenfelet akkor válaszd ki újra a listából";
-            tbTippGym.Visible = false;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(1180, 606);
-            Controls.Add(tbTippGym);
             Controls.Add(btnjovanahaggya);
             Controls.Add(btnHarcmasik);
             Controls.Add(tbBeszol);
@@ -537,6 +524,5 @@
         private TextBox tbBeszol;
         private Button btnHarcmasik;
         private Button btnjovanahaggya;
-        private TextBox tbTippGym;
     }
 }
